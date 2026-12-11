@@ -105,3 +105,7 @@ node --test "tests/*.test.js"
 - The agents are written for my own work: n8n automations first, then apps and sites. Several name n8n tools.
 - Built and tested on Windows 11 with Node 26. I have not run it on macOS or Linux. Two tests use Windows path forms
   and may fail there.
+
+## Licence
+
+MIT. See `LICENSE`.

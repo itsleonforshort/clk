@@ -4,5 +4,6 @@
   "description": "CLK (Check, Learn, Keep): a start-of-chat workflow hook, a lessons skill and Leon's 10 sub agents. The hook speaks only in projects listed in workflow/projects.json.",
   "author": {
     "name": "Leon"
-  }
+  },
+  "license": "MIT"
 }
