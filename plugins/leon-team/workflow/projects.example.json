@@ -1,0 +1,15 @@
+{
+  "C:\\MY PROJECT": {
+    "lessons": "LESSONS.md",
+    "add": [
+      "Lessons: LESSONS.md. This file goes to GitHub, so put no client names in it.",
+      "Starter lessons: docs/starter-lessons.md."
+    ]
+  },
+  "/home/me/notes-project": {
+    "lessons": "notes/Lessons.md",
+    "add": [
+      "Lessons: notes/Lessons.md (the format is at its top)."
+    ]
+  }
+}
