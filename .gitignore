@@ -1,0 +1,12 @@
+# Never commit secrets or local-only files (Leon's rule, 2026-09-14).
+.mcp.json
+.env
+.env.*
+*.key
+*.pem
+**/.claude/settings.local.json
+settings.json
+.credentials.json
+auth.json
+*.jsonl
+node_modules/
