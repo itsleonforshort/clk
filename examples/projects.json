@@ -1,0 +1,8 @@
+{
+  "<the full path to examples/project>": {
+    "lessons": "LESSONS.md",
+    "add": [
+      "Lessons: LESSONS.md. This file goes to GitHub, so put no client names in it."
+    ]
+  }
+}
