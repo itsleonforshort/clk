@@ -1,0 +1,14 @@
+{
+  "name": "clk",
+  "owner": {
+    "name": "Leon"
+  },
+  "description": "CLK (Check, Learn, Keep): how my Claude Code chats check facts, learn from mistakes and keep decisions.",
+  "plugins": [
+    {
+      "name": "leon-team",
+      "source": "./plugins/leon-team",
+      "description": "The chat workflow hook, the lessons skill and the 10 sub agents."
+    }
+  ]
+}
