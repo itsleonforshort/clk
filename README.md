@@ -1,18 +1,26 @@
 # CLK: Check, Learn, Keep
 
-A small Claude Code plugin that gives every new chat three habits:
+CLK is a plugin I built for Claude Code, an AI coding assistant. It gives every new chat three habits. It checks facts against the best source available and names that source. It learns from mistakes by writing each lesson down the same day. It keeps every decision in the project's notes so the next chat can find it.
 
-- **Check.** Take each fact from the best source you can reach, and name the source and its date.
-- **Learn.** When a mistake or a trial teaches something, write it down the same day as one line in a lessons file.
-- **Keep.** Put each decision into the project's `STATE.md` in the same reply, so the next chat finds it.
+I built it because each new chat started from nothing. Chats repeated old mistakes, confidently stated guesses as facts, asked questions I had already answered and lost decisions when a long chat was summarised. CLK fixes this by passing knowledge between chats. When a chat starts, it gets a short set of working rules plus the newest lessons and decisions that earlier chats recorded for that project. Information moves smoothly from one chat to the next, so work goes faster and less is repeated. Because each fact has to come from a named source instead of the AI's memory, this significantly cuts down on AI hallucinations and forgetfulness.
 
-I built it because my chats kept doing the same four things. They stated a guess as a fact. They made a mistake that an
-earlier chat had already made. They asked me a question I had answered the week before. And after a long chat was
-compacted, they lost a decision. Rules in `CLAUDE.md` helped, but a new chat did not know what the last chat had
-learned. CLK is the part that carries that over.
+CLK also learns from experience. Whenever something works, or fails, the AI has the capability to perfectly recall those information treating it as a lesson with the date and where it came from. New lessons are merged with old ones and the most important are kept in a Top list. Old memory, notes and instruction files from the repository are updated real time as soon as new decision and data gets added by the user. Every new chat and every agent reads these lessons before it starts. That way proven methods get used again, known mistakes are avoided and the work keeps improving over time.
 
-This is my own setup, published as I use it. The text talks to the AI about me ("Leon"), because that is who it works
-for. Change the name for your own use.
+## Features
+
+| | |
+|---|---|
+| **Claude Code plugin** | Packages everything below and installs with two commands. |
+| **Start-of-chat hook** | A small script that runs whenever a chat starts, resumes or is summarised. It gives that chat the rules and the latest lessons. |
+| **Workflow instructions** | 10 rules every chat follows, kept in one file. |
+| **Lessons file** | One for each project. Each lesson is one line with a number, a date and its source, plus a Top 10 list of the most important ones. |
+| **Project state file** | `STATE.md`, which records decisions and key facts. |
+| **Lessons skill** | Tells the AI how to add, merge, archive and fix lessons. |
+| **Team of 10 AI agents** | Specialists (designer, coder, QA, tester, approver and others) for building automations and apps. Each one reads the lessons before it starts and reports anything new it learned. |
+| **Project list and switches** | Control which projects use it. |
+| **Tests** | 28 automated tests for the hook. |
+
+I designed it to be safe and simple to use. It only reads files and never connects to the internet. It is off unless a project is added to the list, it can be switched off at any time, and it can never stop a chat from starting. It uses Node.js's built-in tools and is published as open source under the MIT licence.
 
 ## What is in the box
 
@@ -98,6 +106,7 @@ node --test "tests/*.test.js"
 
 ## Good to know
 
+- The text talks to the AI about me ("Leon"), because that is who it works for. Change the name for your own use.
 - The workflow text talks about `STATE.md`, "Key facts", a "(check)" row, a "status text" and "new since your last
   message". Those come from my status hooks, a separate tool that is not in this repo. Without it, a chat reads
   `STATE.md` itself, as rule 1 says.
